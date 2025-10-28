@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  agentos:
+    image: agno-agi/agentos:latest
+    container_name: agno_agentos
+    ports:
+      - "8000:8000"
+    volumes:
+      - agno_data:/app/data
+    environment:
+      - AGNO_ENV=production
+      - AGNO_API_KEY=${AGNO_API_KEY}
+      - DATABASE_URL=${DATABASE_URL}
+    restart: always
+
+volumes:
+  agno_data:
+    driver: local
+
