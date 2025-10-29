@@ -4,8 +4,6 @@ services:
   agentos:
     image: agnohq/agno-demo-app:prd
     container_name: agno_agentos
-    ports:
-      - "8000:8000"
     volumes:
       - agno_data:/app/data
     environment:
