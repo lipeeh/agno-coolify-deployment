@@ -2,7 +2,7 @@ version: '3.8'
 
 services:
   agentos:
-    image: agno-agi/agentos:latest
+    image: agnohq/agno-demo-app:prd
     container_name: agno_agentos
     ports:
       - "8000:8000"
