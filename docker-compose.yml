@@ -10,9 +10,18 @@ services:
       - AGNO_ENV=production
       - AGNO_API_KEY=${AGNO_API_KEY}
       - DATABASE_URL=${DATABASE_URL}
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1G
+    # Security Hardening
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
     restart: always
 
 volumes:
   agno_data:
     driver: local
-
